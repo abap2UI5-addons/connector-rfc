@@ -3,17 +3,17 @@
 [![abap2UI5-addons](https://img.shields.io/badge/abap2UI5--addons-connector-1873b4)](https://github.com/abap2UI5-addons)
 [![ABAP](https://img.shields.io/badge/ABAP-Standard%20%E2%89%A5%207.50-blue)](#installation)
 [![abap2UI5](https://img.shields.io/badge/requires-abap2UI5-blue)](https://github.com/abap2UI5/abap2UI5)
-[![License](https://img.shields.io/github/license/abap2UI5-addons/rfc-connector)](LICENSE)
+[![License](https://img.shields.io/github/license/abap2UI5-addons/connector-rfc)](LICENSE)
 <br>
-[![CI](https://img.shields.io/github/actions/workflow/status/abap2UI5-addons/rfc-connector/ci.yaml?branch=main&label=CI)](https://github.com/abap2UI5-addons/rfc-connector/actions/workflows/ci.yaml)
-[![ABAP 7.02](https://img.shields.io/github/actions/workflow/status/abap2UI5-addons/rfc-connector/ci-702.yaml?branch=main&label=ABAP%207.02)](https://github.com/abap2UI5-addons/rfc-connector/actions/workflows/ci-702.yaml)
+[![CI](https://img.shields.io/github/actions/workflow/status/abap2UI5-addons/connector-rfc/ci.yaml?branch=main&label=CI)](https://github.com/abap2UI5-addons/connector-rfc/actions/workflows/ci.yaml)
+[![ABAP 7.02](https://img.shields.io/github/actions/workflow/status/abap2UI5-addons/connector-rfc/ci-702.yaml?branch=main&label=ABAP%207.02)](https://github.com/abap2UI5-addons/connector-rfc/actions/workflows/ci-702.yaml)
 
 **Remotely call abap2UI5 apps via RFC.** The browser talks to a consumer
 system, which forwards every request through an SM59 RFC destination to the
 source system where the abap2UI5 apps run. For landscapes where users should
 reach the apps of another system through one entry point.
 
-> Part of [abap2UI5-addons](https://github.com/abap2UI5-addons) - addons and apps for [abap2UI5](https://github.com/abap2UI5/abap2UI5), installed with [abapGit](https://abapgit.org). Documentation: [abap2ui5-addons.github.io/rfc-connector](https://abap2ui5-addons.github.io/rfc-connector/).
+> Part of [abap2UI5-addons](https://github.com/abap2UI5-addons) - addons and apps for [abap2UI5](https://github.com/abap2UI5/abap2UI5), installed with [abapGit](https://abapgit.org). Documentation: [abap2ui5-addons.github.io/connector-rfc](https://abap2ui5-addons.github.io/connector-rfc/).
 
 ```
 Browser ── GET/POST ──> Consumer System                     Source System
@@ -30,7 +30,7 @@ The rfc-connector puts a thin ICF handler on the consumer system that passes
 each roundtrip on to the source system by RFC - the apps themselves stay where
 they are and run unchanged.
 
-Same approach as the [http-connector](https://github.com/abap2UI5-addons/http-connector),
+Same approach as the [http-connector](https://github.com/abap2UI5-addons/connector-http),
 just with an RFC connection instead of HTTP.
 
 ## Installation
