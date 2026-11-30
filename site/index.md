@@ -13,7 +13,7 @@ hero:
       link: /guide
     - theme: alt
       text: GitHub
-      link: https://github.com/abap2UI5-addons/rfc-connector
+      link: https://github.com/abap2UI5-addons/connector-rfc
     - theme: alt
       text: All addons
       link: https://abap2ui5-addons.github.io/
@@ -28,7 +28,7 @@ features:
 
 ## What it does
 
-rfc-connector puts a thin ICF handler on a consumer system that the browser talks to; the handler forwards method, body, path and query string of each roundtrip through an SM59 RFC destination to the source system where the abap2UI5 apps run, and returns body and HTTP status. The apps stay where they are and run unchanged. Use it in landscapes where users should reach the apps of another system through one entry point. It is the same approach as the [http-connector](https://github.com/abap2UI5-addons/http-connector), with an RFC connection instead of HTTP.
+rfc-connector puts a thin ICF handler on a consumer system that the browser talks to; the handler forwards method, body, path and query string of each roundtrip through an SM59 RFC destination to the source system where the abap2UI5 apps run, and returns body and HTTP status. The apps stay where they are and run unchanged. Use it in landscapes where users should reach the apps of another system through one entry point. It is the same approach as the [http-connector](https://github.com/abap2UI5-addons/connector-http), with an RFC connection instead of HTTP.
 
 ## Requirements
 
@@ -40,7 +40,7 @@ rfc-connector puts a thin ICF handler on a consumer system that the browser talk
 
 ## Installation
 
-With [abapGit](https://abapgit.org), from [the repository](https://github.com/abap2UI5-addons/rfc-connector):
+With [abapGit](https://abapgit.org), from [the repository](https://github.com/abap2UI5-addons/connector-rfc):
 
 - Install abap2UI5 and this repository (branch main) on both the consumer and the source system, the same version on each
 - On the consumer system replace the destination NONE in Z2UI5_CL_RFC_CONNECTOR_HANDLER with your source system destination
@@ -55,6 +55,6 @@ The [Guide](/guide) shows how it is used.
 
 ## Links
 
-- [http-connector](https://github.com/abap2UI5-addons/http-connector) - the same approach over HTTP
+- [http-connector](https://github.com/abap2UI5-addons/connector-http) - the same approach over HTTP
 - [abap2UI5](https://github.com/abap2UI5/abap2UI5)
-- [The repository](https://github.com/abap2UI5-addons/rfc-connector) - issues and pull requests welcome
+- [The repository](https://github.com/abap2UI5-addons/connector-rfc) - issues and pull requests welcome
