@@ -1,5 +1,0 @@
-{
-  "repo": "connector-rfc",
-  "title": "RFC Connector",
-  "description": "Call abap2UI5 apps on another system via RFC."
-}
