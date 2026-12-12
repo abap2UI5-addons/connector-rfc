@@ -30,5 +30,10 @@
   },
   "engines": {
     "node": ">=22"
+  },
+  "config": {
+    "renameSkip": {
+      "src/02/z2ui5_fm_rfc_connector        rf.sush.xml": "the SU22 authorization defaults of the function module: abaplint has no renamer for SUSH"
+    }
   }
 }
