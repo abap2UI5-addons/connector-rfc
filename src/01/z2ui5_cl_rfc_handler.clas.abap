@@ -1,4 +1,4 @@
-CLASS z2ui5_cl_rfc_connector_handler DEFINITION
+CLASS z2ui5_cl_rfc_handler DEFINITION
   PUBLIC
   FINAL
   CREATE PUBLIC.
@@ -68,7 +68,7 @@ CLASS z2ui5_cl_rfc_connector_handler DEFINITION
 ENDCLASS.
 
 
-CLASS z2ui5_cl_rfc_connector_handler IMPLEMENTATION.
+CLASS z2ui5_cl_rfc_handler IMPLEMENTATION.
 
   METHOD if_http_extension~handle_request.
 

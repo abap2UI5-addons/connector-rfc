@@ -18,7 +18,7 @@ reach the apps of another system through one entry point.
 ```
 Browser ── GET/POST ──> Consumer System                     Source System
                         /sap/bc/z2ui5_rfc                   Z2UI5_FM_RFC_CONNECTOR
-                        Z2UI5_CL_RFC_CONNECTOR_HANDLER        │
+                        Z2UI5_CL_RFC_HANDLER                  │
                           │                                   │
                           └── RFC (SM59 destination) ────────>└──> z2ui5_cl_ui5_http_handler
 ```
@@ -52,6 +52,10 @@ browser talks to and the **source system** the apps run on.
   source system, with a logon that **propagates the calling user** - see
   [User propagation](#user-propagation)
 
+**Renamed (2026-12).** The consumer's ICF handler `Z2UI5_CL_RFC_CONNECTOR_HANDLER` is `Z2UI5_CL_RFC_HANDLER` now - short enough for the `/Z2UI5/` variant (`/Z2UI5/CL_RFC_HANDLER`). The pull creates the new class and points the node `/sap/bc/z2ui5_rfc` at it; abapGit then lists the old class as deleted in the repository - delete it. The source system is not affected.
+
+**The /Z2UI5/ variant.** The branches `standard-#z2ui5#` and `702-#z2ui5#` hold the connector in the namespace `/Z2UI5/` (`/Z2UI5/CL_RFC_HANDLER`, `/Z2UI5/FM_RFC_CONNECTOR`, the node `/sap/bc/z2ui5/rfc`), rebuilt on every push - pull them on systems that run abap2UI5's own `/Z2UI5/` variant. The function module's SU22 defaults (SUSH) are not part of it.
+
 **Renamed (2026-11).** The structures `Z2UI5_S_HTTP_REQ`, `_RES` and `_CONFIG` are `Z2UI5_S_RFC_REQ`, `_RES` and `_CONFIG` now, and the function module is spelled `Z2UI5_FM_RFC_CONNECTOR`. RFC matches the structures by their fields, so a system on the old names still talks to one on the new names. The wrapper under the function module's misspelled name is removed: consumer and source have to be on this version together. After the pull abapGit lists the old structures and the old function module as deleted in the repository - delete them.
 
 **Steps** - with [abapGit](https://abapgit.org):
@@ -69,7 +73,7 @@ browser talks to and the **source system** the apps run on.
    source does not have, and the source no longer answers to the misspelled
    name the older consumers call.
 3. On the **consumer system**, replace in the HTTP handler
-   `Z2UI5_CL_RFC_CONNECTOR_HANDLER` the destination `NONE` with your source
+   `Z2UI5_CL_RFC_HANDLER` the destination `NONE` with your source
    system destination.
 4. On the **consumer system**, activate the ICF node `/sap/bc/z2ui5_rfc` in
    transaction SICF. The source system needs no ICF node - it is called through
@@ -101,7 +105,7 @@ The consumer system receives the browser request, forwards method, body, path an
 
 | System | Entry | Object |
 |---|---|---|
-| Consumer | ICF node `/sap/bc/z2ui5_rfc` | `Z2UI5_CL_RFC_CONNECTOR_HANDLER` |
+| Consumer | ICF node `/sap/bc/z2ui5_rfc` | `Z2UI5_CL_RFC_HANDLER` |
 | Source | RFC-enabled function module | `Z2UI5_FM_RFC_CONNECTOR` (function group `Z2UI5_FG_RFC_CONNECTOR`) |
 | Both | DDIC structures exchanged over RFC | `Z2UI5_S_RFC_REQ`, `Z2UI5_S_RFC_RES`, `Z2UI5_S_RFC_CONFIG` |
 
@@ -111,7 +115,7 @@ The consumer system receives the browser request, forwards method, body, path an
 
 * **Stateless apps only.** A stateful app (`client->set_session_stateful( )`) needs the ICF session of the system the app runs on, and every RFC call gets a fresh context on the source system. Apps keeping their state in the draft table — the abap2UI5 default — work unchanged.
 * **The consumer forwards method, body, path, query string and status — not headers.** Everything abap2UI5 needs for a roundtrip travels in the body and the URL; a request header an app reads through the user exit on the source system does not.
-* **Response headers are the consumer's own.** Only body and status come back from the source system, so the consumer sets the response headers the way abap2UI5 does by default: the content type (page, bundle, JSON roundtrip, plain-text error), the cache policy (the page and the bundles revalidated, everything else `no-store`) and the default security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Resource-Policy`). Security headers a user exit adds on the source system do not reach the browser - change them in `Z2UI5_CL_RFC_CONNECTOR_HANDLER` (`get_security_headers`) as well - and the page and the bundles have no ETag, so a reload fetches them again instead of getting a 304.
+* **Response headers are the consumer's own.** Only body and status come back from the source system, so the consumer sets the response headers the way abap2UI5 does by default: the content type (page, bundle, JSON roundtrip, plain-text error), the cache policy (the page and the bundles revalidated, everything else `no-store`) and the default security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Resource-Policy`). Security headers a user exit adds on the source system do not reach the browser - change them in `Z2UI5_CL_RFC_HANDLER` (`get_security_headers`) as well - and the page and the bundles have no ETag, so a reload fetches them again instead of getting a 304.
 
 ### Troubleshooting
 

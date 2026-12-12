@@ -17,7 +17,7 @@ consumer and source, in the same version — and depends on the
 
 | Path | Contents |
 | --- | --- |
-| `src/01` | Consumer side: the ICF handler `z2ui5_cl_rfc_connector_handler` and its SICF node `/sap/bc/z2ui5_rfc` |
+| `src/01` | Consumer side: the ICF handler `z2ui5_cl_rfc_handler` and its SICF node `/sap/bc/z2ui5_rfc` |
 | `src/02` | Source side: function group `z2ui5_fg_rfc_connector` with the RFC-enabled `Z2UI5_FM_RFC_CONNECTOR` |
 | `src/` | The DDIC structures both sides exchange: `z2ui5_s_rfc_req`, `z2ui5_s_rfc_res`, `z2ui5_s_rfc_config` |
 
@@ -106,18 +106,22 @@ pinned by commit in the `uses:` lines and moved by `bump-deps`):
   `DEPS_TOKEN` secret).
 
 **No ABAP Cloud lint, on purpose.** The consumer's ICF handler
-`z2ui5_cl_rfc_connector_handler` implements `if_http_extension` (the classic
+`z2ui5_cl_rfc_handler` implements `if_http_extension` (the classic
 ICF), which ABAP Cloud does not have - abaplint for Cloud reports 4 issues,
 all of them that interface; and an RFC destination call is not ABAP Cloud
 either. No ABAP Unit tests, no `.github/deps.json`.
 
-**No namespace rename.** abaplint has no renamer for function groups or
-SUSH: tried 2026-11 with the `rename.mjs` of the other addons, it leaves
-`z2ui5_fg_rfc_connector` and its SUSH under their names, corrupts the
-`FUNCTION` line of the module and still reports 0 issues - a second copy
-would collide with the first. `z2ui5_cl_rfc_connector_handler` also has 30
-characters, which leaves a new prefix five. Do not add the script until
-abaplint renames FUGR.
+**The /Z2UI5/ variants.** `build-namespace` builds `standard-#z2ui5#`
+(from `main`) and `702-#z2ui5#` (from `702`) with abap2UI5's shared
+`rename.mjs`, fetched from abap2UI5's `main` (this repository keeps no
+copy). From @abaplint/cli 2.120.144 on, abaplint renames the function group
+and its module, the `CALL FUNCTION` literal included; `rename.mjs` renames
+the parameter types of the module's interface (the `.fugr.xml` and the
+comment block of its source), which abaplint leaves. The module's SUSH
+(SU22 defaults) has no renamer: `config.renameSkip` in `package.json`
+leaves it out of the variants. Object names stay at 25 characters or
+fewer - the handler was `z2ui5_cl_rfc_connector_handler` (30) up to
+2026-12, which no prefix longer than `z2ui5_` fits.
 
 Nothing offline can prove the RFC call itself, the SICF node or the round trip
 through a real destination. State in the pull request what was and was not
