@@ -1,4 +1,4 @@
-CLASS z2ui5_cl_rfc_handler DEFINITION
+CLASS /z2ui5/cl_rfc_handler DEFINITION
   PUBLIC
   FINAL
   CREATE PUBLIC.
@@ -41,9 +41,9 @@ CLASS z2ui5_cl_rfc_handler DEFINITION
       IMPORTING
         !method       TYPE clike
         status_code   TYPE i
-        t_params      TYPE z2ui5_if_client=>ty_t_name_value OPTIONAL
+        t_params      TYPE /z2ui5/if_client=>ty_t_name_value OPTIONAL
       RETURNING
-        VALUE(result) TYPE z2ui5_if_client=>ty_t_name_value.
+        VALUE(result) TYPE /z2ui5/if_client=>ty_t_name_value.
 
     " The cases the framework distinguishes: an error body is plain text (it
     " may quote the app name back - never rendered as markup), a bundle is
@@ -53,7 +53,7 @@ CLASS z2ui5_cl_rfc_handler DEFINITION
       IMPORTING
         !method       TYPE clike
         status_code   TYPE i
-        t_params      TYPE z2ui5_if_client=>ty_t_name_value OPTIONAL
+        t_params      TYPE /z2ui5/if_client=>ty_t_name_value OPTIONAL
       RETURNING
         VALUE(result) TYPE string.
 
@@ -63,29 +63,29 @@ CLASS z2ui5_cl_rfc_handler DEFINITION
     " that changes these rows there changes them here as well.
     CLASS-METHODS get_security_headers
       RETURNING
-        VALUE(result) TYPE z2ui5_if_client=>ty_t_name_value.
+        VALUE(result) TYPE /z2ui5/if_client=>ty_t_name_value.
 
 ENDCLASS.
 
 
-CLASS z2ui5_cl_rfc_handler IMPLEMENTATION.
+CLASS /z2ui5/cl_rfc_handler IMPLEMENTATION.
 
   METHOD if_http_extension~handle_request.
 
-    DATA ls_res         TYPE z2ui5_s_rfc_res.
-    DATA ls_config      TYPE z2ui5_s_rfc_config.
+    DATA ls_res         TYPE /z2ui5/s_rfc_res.
+    DATA ls_config      TYPE /z2ui5/s_rfc_config.
     " DESTINATION takes a character field, so the string constant cannot be
     " passed directly
     DATA lv_destination TYPE c LENGTH 32.
 
-    DATA(lo_server) = z2ui5_cl_ui5_util_http=>factory( server ).
+    DATA(lo_server) = /z2ui5/cl_ui5_util_http=>factory( server ).
     DATA(ls_info) = lo_server->get_req_info( ).
     " method, body, path and the raw query - the structure has no room for
     " the parsed t_params, the source system parses the query again
-    DATA(ls_req) = CORRESPONDING z2ui5_s_rfc_req( ls_info ).
+    DATA(ls_req) = CORRESPONDING /z2ui5/s_rfc_req( ls_info ).
 
     IF ls_req-method = `POST`
-       AND z2ui5_cl_ui5_http_handler=>_check_csrf_rejected(
+       AND /z2ui5/cl_ui5_http_handler=>_check_csrf_rejected(
                active  = c_check_csrf
                origin  = lo_server->get_header_field( `origin` )
                referer = lo_server->get_header_field( `referer` )
@@ -107,7 +107,7 @@ CLASS z2ui5_cl_rfc_handler IMPLEMENTATION.
 
       lv_destination = c_destination.
 
-      CALL FUNCTION 'Z2UI5_FM_RFC_CONNECTOR'
+      CALL FUNCTION '/Z2UI5/FM_RFC_CONNECTOR'
         DESTINATION lv_destination
         EXPORTING
           is_req                = ls_req

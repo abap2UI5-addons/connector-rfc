@@ -1,11 +1,11 @@
-FUNCTION z2ui5_fm_rfc_connector.
+FUNCTION /z2ui5/fm_rfc_connector.
 *"----------------------------------------------------------------------
 *"*"Local Interface:
 *"  IMPORTING
-*"     VALUE(IS_REQ) TYPE  Z2UI5_S_RFC_REQ
-*"     VALUE(IS_CONFIG) TYPE  Z2UI5_S_RFC_CONFIG
+*"     VALUE(IS_REQ) TYPE  /Z2UI5/S_RFC_REQ
+*"     VALUE(IS_CONFIG) TYPE  /Z2UI5/S_RFC_CONFIG
 *"  EXPORTING
-*"     VALUE(ES_RES) TYPE  Z2UI5_S_RFC_RES
+*"     VALUE(ES_RES) TYPE  /Z2UI5/S_RFC_RES
 *"----------------------------------------------------------------------
 
 * IS_CONFIG is reserved: the framework reads its HTTP configuration from the
@@ -20,13 +20,13 @@ FUNCTION z2ui5_fm_rfc_connector.
 * app_start and every other parameter reach the framework and the user exit.
 * A consumer still on a version without the two fields sends them empty,
 * which is the behaviour of that version.
-  DATA(ls_req) = CORRESPONDING z2ui5_cl_ui5_http_handler=>ty_s_http_req( is_req ).
-  ls_req-t_params = z2ui5_cl_ui5_util_context=>url_param_get_tab( |?{ is_req-query }| ).
+  DATA(ls_req) = CORRESPONDING /z2ui5/cl_ui5_http_handler=>ty_s_http_req( is_req ).
+  ls_req-t_params = /z2ui5/cl_ui5_util_context=>url_param_get_tab( |?{ is_req-query }| ).
 
 * _main( ) never raises - it turns any exception into a 500 whose body carries
 * the reason - so ES_RES always describes the response, status included. The
 * consumer only forwards it.
-  DATA(ls_res) = z2ui5_cl_ui5_http_handler=>_main( ls_req ).
+  DATA(ls_res) = /z2ui5/cl_ui5_http_handler=>_main( ls_req ).
 
   es_res = CORRESPONDING #( ls_res ).
 

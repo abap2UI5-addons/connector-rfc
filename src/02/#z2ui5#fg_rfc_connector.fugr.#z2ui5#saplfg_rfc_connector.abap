@@ -1,8 +1,8 @@
 *******************************************************************
 *   System-defined Include-files.                                 *
 *******************************************************************
-  INCLUDE LZ2UI5_FG_RFC_CONNECTORTOP.        " Global Declarations
-  INCLUDE LZ2UI5_FG_RFC_CONNECTORUXX.        " Function Modules
+  INCLUDE /z2ui5/lfg_rfc_connectortop.        " Global Declarations
+  INCLUDE /z2ui5/lfg_rfc_connectoruxx.        " Function Modules
 
 *******************************************************************
 *   User-defined Include-files (if necessary).                    *
