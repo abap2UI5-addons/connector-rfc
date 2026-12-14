@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "abap2UI5 RFC Connector - call abap2UI5 apps of another system via RFC",
   "scripts": {
+    "rename": "node .github/scripts/rename.mjs",
     "lint": "abaplint ./abaplint.jsonc",
     "check:702": "bash .github/scripts/check-702.sh",
     "check:abap2ui5": "abap2ui5lint",
@@ -32,6 +33,8 @@
     "node": ">=22"
   },
   "config": {
+    "renameMaxLength": 9,
+    "renameMaxLengthWhy": "the function group Z2UI5_FG_RFC_CONNECTOR has 22 characters and a function group at most 26, so a 10-character name (zabcdefghi_fg_rfc_connector, 27) does not fit; a shorter group name would make every installed source system delete the old group before the pull, as its function module Z2UI5_FM_RFC_CONNECTOR cannot be in two groups",
     "renameSkip": {
       "src/02/z2ui5_fm_rfc_connector        rf.sush.xml": "the SU22 authorization defaults of the function module: abaplint has no renamer for SUSH"
     }

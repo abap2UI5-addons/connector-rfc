@@ -10,12 +10,14 @@ name: ci
 #   abap2ui5lint  the released-API check of the abap2UI5-linter
 #                 (abap2ui5lint.jsonc, allClasses) - without the render gate,
 #                 this repository builds no view
+#   rename        the namespace rename (npm run rename) - without the SU22
+#                 defaults of the function module, at most 9 characters, see
+#                 AGENTS.md "Namespace rename"
 #
 # No ABAP Cloud lint: the consumer's ICF handler implements if_http_extension,
-# which ABAP Cloud does not have (AGENTS.md, CI). No ABAP Unit tests and no
-# rename script here. The core is resolved from its main branch with no
-# version pin: the weekly run notices an upstream rename while no pull
-# request is open.
+# which ABAP Cloud does not have (AGENTS.md, CI). No ABAP Unit tests. The
+# core is resolved from its main branch with no version pin: the weekly run
+# notices an upstream rename while no pull request is open.
 
 on:
   push:
@@ -45,4 +47,5 @@ jobs:
       abaplint: '["./abaplint.jsonc"]'
       npm-scripts: '["check:702"]'
       abap2ui5lint-render: false
+      rename: true
       canary: ${{ github.event_name == 'schedule' }}
