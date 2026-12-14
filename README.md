@@ -56,6 +56,8 @@ browser talks to and the **source system** the apps run on.
 
 **The /Z2UI5/ variant.** The branches `standard-#z2ui5#` and `702-#z2ui5#` hold the connector in the namespace `/Z2UI5/` (`/Z2UI5/CL_RFC_HANDLER`, `/Z2UI5/FM_RFC_CONNECTOR`, the node `/sap/bc/z2ui5/rfc`), rebuilt on every push - pull them on systems that run abap2UI5's own `/Z2UI5/` variant. The function module's SU22 defaults (SUSH) are not part of it.
 
+**Your own name.** The manual workflow `build-rename` renames every object to a name of your own - a customer name (`ZMYUI5`, at most 9 characters here) or a registered namespace (`/CA2UI5/`) - and pushes the branch `rename_<name>`, to pull onto an abap2UI5 installation renamed with the same name. The function group leaves no room for a tenth character, and the SU22 defaults (SUSH) are left out, as in the `/Z2UI5/` variant.
+
 **Renamed (2026-11).** The structures `Z2UI5_S_HTTP_REQ`, `_RES` and `_CONFIG` are `Z2UI5_S_RFC_REQ`, `_RES` and `_CONFIG` now, and the function module is spelled `Z2UI5_FM_RFC_CONNECTOR`. RFC matches the structures by their fields, so a system on the old names still talks to one on the new names. The wrapper under the function module's misspelled name is removed: consumer and source have to be on this version together. After the pull abapGit lists the old structures and the old function module as deleted in the repository - delete them.
 
 **Steps** - with [abapGit](https://abapgit.org):
