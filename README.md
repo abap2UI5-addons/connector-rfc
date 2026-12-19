@@ -135,6 +135,12 @@ before the user repeats a posting.
 Neither text names a destination, host or user, on purpose - every user can
 see it.
 
+`CSRF validation failed - cross-origin POST rejected` (status 403) is the
+abap2UI5 CSRF check, which runs on the consumer node: the Origin or Referer of
+the POST does not match its host - typically a reverse proxy or web
+dispatcher in front of the consumer system that rewrites the host. See
+`c_check_csrf` in `Z2UI5_CL_RFC_HANDLER`.
+
 ## Development
 
 ```sh
