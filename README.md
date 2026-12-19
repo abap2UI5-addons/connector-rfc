@@ -117,7 +117,7 @@ The consumer system receives the browser request, forwards method, body, path an
 
 * **Stateless apps only.** A stateful app (`client->set_session_stateful( )`) needs the ICF session of the system the app runs on, and every RFC call gets a fresh context on the source system. Apps keeping their state in the draft table — the abap2UI5 default — work unchanged.
 * **The consumer forwards method, body, path, query string and status — not headers.** Everything abap2UI5 needs for a roundtrip travels in the body and the URL; a request header an app reads through the user exit on the source system does not.
-* **Response headers are the consumer's own.** Only body and status come back from the source system, so the consumer sets the response headers the way abap2UI5 does by default: the content type (page, bundle, JSON roundtrip, plain-text error), the cache policy (the page and the bundles revalidated, everything else `no-store`) and the default security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Resource-Policy`). Security headers a user exit adds on the source system do not reach the browser - change them in `Z2UI5_CL_RFC_HANDLER` (`get_security_headers`) as well - and the page and the bundles have no ETag, so a reload fetches them again instead of getting a 304.
+* **Response headers are the consumer's own.** Only body and status come back from the source system, so the consumer sets the response headers the way abap2UI5 does by default: the content type (page, bundle, community-controls stylesheet, JSON roundtrip, plain-text error), the cache policy (the page and the bundles revalidated, everything else `no-store`) and the default security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Resource-Policy`). Security headers a user exit adds on the source system do not reach the browser - change them in `Z2UI5_CL_RFC_HANDLER` (`get_security_headers`) as well - and the page and the bundles have no ETag, so a reload fetches them again instead of getting a 304.
 
 ### Troubleshooting
 
@@ -135,16 +135,23 @@ before the user repeats a posting.
 Neither text names a destination, host or user, on purpose - every user can
 see it.
 
+`CSRF validation failed - cross-origin POST rejected` (status 403) is the
+abap2UI5 CSRF check, which runs on the consumer node: the Origin or Referer of
+the POST does not match its host - typically a reverse proxy or web
+dispatcher in front of the consumer system that rewrites the host. See
+`c_check_csrf` in `Z2UI5_CL_RFC_HANDLER`.
+
 ## Development
 
 ```sh
 npm ci
 npm run check
+npm run rename
 ```
 
-`npm run check` runs exactly what CI runs (`ci.yaml`, from the shared CI
-template of abap2UI5-addons): abaplint, the 7.02 downport of a scratch copy
-and the abap2UI5-linter.
+`npm run check` runs abaplint, the 7.02 downport of a scratch copy and the
+abap2UI5-linter, `npm run rename` the namespace rename check - together what
+CI runs (`ci.yaml`, from the shared CI template of abap2UI5-addons).
 
 ## Contributing
 

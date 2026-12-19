@@ -54,7 +54,7 @@ The connector calls:
 
 | Member | Where in the core | Status |
 | --- | --- | --- |
-| `z2ui5_cl_ui5_http_handler=>_main`, `=>ty_s_http_res` | `src/02` | the entry point that runs one roundtrip without an ICF server object; protected in the core on 2026-11-28 and **public again on 2026-11-30 for this function module** (the core's `docs/agents/api-snapshot-exceptions.md` #17, recorded in its API snapshot). abaplint does not check visibility in function-group code, so only a system shows when it is not public - the core's snapshot gate is what keeps it so |
+| `z2ui5_cl_ui5_http_handler=>_main`, `=>ty_s_http_req`, `=>ty_s_http_res` | `src/02` | the entry point that runs one roundtrip without an ICF server object; protected in the core on 2026-11-28 and **public again on 2026-11-30 for this function module** (the core's `docs/agents/api-snapshot-exceptions.md` #17, recorded in its API snapshot). abaplint does not check visibility in function-group code, so only a system shows when it is not public - the core's snapshot gate is what keeps it so |
 | `z2ui5_cl_ui5_http_handler=>_check_csrf_rejected` | `src/02` | released |
 | `z2ui5_cl_ui5_util_http=>factory`, `->get_req_info` | `src/00/03` | not released — used **on purpose**, see below. `get_req_info` carries the raw `query` only from release 1.147.0 on; on an older core the field is simply not filled |
 | `z2ui5_cl_ui5_util_context=>url_param_get_tab` | `src/00/03` | not released — the source side parses the forwarded query with it, exactly as `get_req_info` parses an ICF request |
@@ -80,9 +80,11 @@ core breaks this repository, which the weekly scheduled run exists to notice.
 ```sh
 npm ci
 npm run check
+npm run rename
 ```
 
-`npm run check` runs exactly what CI runs: abaplint, the 7.02 downport (`check:702`) and the abap2UI5-linter.
+`npm run check` runs abaplint, the 7.02 downport (`check:702`) and the abap2UI5-linter;
+`npm run rename` is the namespace rename check, CI's `check / rename` job.
 This repository builds no view, so the linter runs with `allClasses` and
 without the render gate; what it adds is the released-API check.
 
