@@ -80,9 +80,11 @@ core breaks this repository, which the weekly scheduled run exists to notice.
 ```sh
 npm ci
 npm run check
+npm run rename
 ```
 
-`npm run check` runs exactly what CI runs: abaplint, the 7.02 downport (`check:702`) and the abap2UI5-linter.
+`npm run check` runs abaplint, the 7.02 downport (`check:702`) and the abap2UI5-linter;
+`npm run rename` is the namespace rename check, CI's `check / rename` job.
 This repository builds no view, so the linter runs with `allClasses` and
 without the render gate; what it adds is the released-API check.
 

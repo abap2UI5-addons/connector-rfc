@@ -9,11 +9,12 @@ Run what CI runs:
 ```sh
 npm ci
 npm run check
+npm run rename
 ```
 
-`npm run check` is the same set of steps the workflows run on a pull request,
-so a green run locally is a green run there. `npm test` is an alias for it —
-this repository has no separate unit-test suite; its ABAP is checked, not
+`npm run check` and `npm run rename` are the steps the workflows run on a
+pull request, so a green run locally is a green run there. `npm test` is an
+alias for `npm run check` — this repository has no separate unit-test suite; its ABAP is checked, not
 executed.
 
 ## What the gates are
@@ -23,6 +24,7 @@ executed.
 | `npm run lint` | abaplint: syntax and the rule set of abap2UI5's own `abaplint.jsonc`, resolved against the abap2UI5 core |
 | `npm run check:702` | the 7.02 downport: a scratch copy of `src/` in `build/702`, downported and linted with `.github/abaplint/abap_702.jsonc` (`.github/scripts/check-702.sh`) - `src/` is never rewritten |
 | `npm run check:abap2ui5` | [abap2UI5-linter](https://github.com/abap2UI5/linter), source-side rules only (there is no view here): abapGit round trip, activation, and that the connector's classes name no unreleased core object beyond `z2ui5_cl_ui5_util_http`, used on purpose. The function module also uses `z2ui5_cl_ui5_util_context` on purpose; the released-API check does not see function-group code |
+| `npm run rename` | the namespace rename still applies cleanly (`.github/scripts/rename.mjs`) |
 
 The abap2UI5-linter keeps a baseline in `abap2ui5lint-baseline.json`. Findings
 recorded there are counted and never listed; a **new** finding fails the gate,
@@ -33,7 +35,7 @@ shrinks — fix something, then refresh it with:
 npx abap2ui5lint --update-baseline
 ```
 
-Neither gate can call a destination. Say in the pull request whether the change
+No gate can call a destination. Say in the pull request whether the change
 was tried between two systems.
 
 ## Conventions

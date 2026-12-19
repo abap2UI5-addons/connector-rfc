@@ -140,11 +140,12 @@ see it.
 ```sh
 npm ci
 npm run check
+npm run rename
 ```
 
-`npm run check` runs exactly what CI runs (`ci.yaml`, from the shared CI
-template of abap2UI5-addons): abaplint, the 7.02 downport of a scratch copy
-and the abap2UI5-linter.
+`npm run check` runs abaplint, the 7.02 downport of a scratch copy and the
+abap2UI5-linter, `npm run rename` the namespace rename check - together what
+CI runs (`ci.yaml`, from the shared CI template of abap2UI5-addons).
 
 ## Contributing
 
