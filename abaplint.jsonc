@@ -1,8 +1,5 @@
 {
-  // Syntax and abap2UI5's rule set, resolved against the abap2UI5 core.
-  // There is no version pin on that dependency - abaplint clones its main
-  // branch - which is why the workflows also run weekly: a rename upstream
-  // breaks this repository silently otherwise.
+  // Use the common abap2UI5 release for syntax checks.
   "global": {
     "files": "/src/**/*.*"
   },
@@ -17,9 +14,7 @@
     },
     {
       "url": "https://github.com/abap2UI5/abap2UI5",
-      // main on purpose (see the comment at the top), declared rather than
-      // left off - abap2UI5 CONVENTIONS §9
-      "branch": "main",
+      "branch": "1.153.0",
       "folder": "/abap2UI5",
       "files": "/src/**/*.*"
     }
